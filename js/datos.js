@@ -23,7 +23,7 @@ const SECCIONES = [
   {
     nombre: "Cena",
     articulos: [
-      { nombre: "15 piezas de Rib Eye o T-bone", precio: 800, veces: 1, enlace: "", nota: "Precio total estimado, confirmar" },
+      { nombre: "15 piezas de Rib Eye o T-bone", precio: 1200, veces: 1, enlace: "http://beefinternacional.com.mx" },
       { nombre: "Carbón (bolsas de 3 kg)", precio: 108.90, veces: 3, enlace: "https://alsuper.com/producto/%28t%29carbon-6760" },
       { nombre: "Papa (kg)", precio: 11.90, veces: 4, enlace: "https://alsuper.com/producto/papa-russet-6" },
       { nombre: "1 kg de queso (Laurel)", precio: 186.90, veces: 1, enlace: "https://alsuper.com/producto/queso-menonita-1-2-barra-43090" },
