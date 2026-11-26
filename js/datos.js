@@ -59,7 +59,7 @@ const SECCIONES = [
   {
     nombre: "Adicionales",
     articulos: [
-      { nombre: "Leña", precio: null, veces: 1, enlace: "" }
+      { nombre: "Leña", precio: 120, veces: 3, enlace: "" }
     ]
   }
 ];
