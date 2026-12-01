@@ -44,7 +44,7 @@ const SECCIONES = [
   {
     nombre: "After Cena",
     articulos: [
-      { nombre: "2 costillares (o uno, según vean)", precio: null, veces: 1, enlace: "" }
+      { nombre: "2 costillares", precio: 794.5, veces: 1, enlace: "" }
     ]
   },
   {
