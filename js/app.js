@@ -12,6 +12,68 @@ function el(tag, clase, texto) {
   return e;
 }
 
+function pintarCooperacion() {
+  const cont = $('#cooperacion');
+  if (!cont || typeof PARTICIPANTES === 'undefined') return;
+  cont.replaceChildren();
+
+  const total = totalGeneral();
+  const cuotaExacta = total / CONFIG.personas;
+  const cuotaRedondeada = Math.ceil(cuotaExacta);
+
+  const pagados = PARTICIPANTES.filter(p => p.pagado).length;
+  const totalPersonas = PARTICIPANTES.length;
+  const recaudado = pagados * cuotaExacta;
+  const porcentaje = totalPersonas ? Math.round((pagados / totalPersonas) * 100) : 0;
+
+  const details = el('details', 'pagos-acordeon');
+
+  const summary = el('summary', 'pagos-header');
+  const tituloWrap = el('div', 'pagos-titulo');
+  tituloWrap.append(
+    el('h2', null, 'Cooperación por persona'),
+    el('p', 'pagos-meta', `${pagados} de ${totalPersonas} pagados · Llevamos ${dinero(recaudado)} de ${dinero(total)}`)
+  );
+
+  const ladoDer = el('div', 'pagos-controles');
+  const badge = el('span', 'pagos-badge', `${porcentaje}%`);
+  const flecha = el('span', 'pagos-chevron');
+  flecha.setAttribute('aria-hidden', 'true');
+  ladoDer.append(badge, flecha);
+
+  summary.append(tituloWrap, ladoDer);
+
+  const barra = el('div', 'barra-progreso');
+  const relleno = el('div', 'barra-relleno');
+  relleno.style.width = porcentaje + '%';
+  barra.append(relleno);
+
+  const cuerpo = el('div', 'pagos-contenido');
+  const grid = el('ul', 'lista-participantes');
+
+  PARTICIPANTES.forEach(p => {
+    const li = el('li', 'persona-item' + (p.pagado ? ' pagado' : ''));
+    const info = el('div', 'persona-info');
+    info.append(
+      el('span', 'persona-indicador'),
+      el('span', 'persona-nombre', p.nombre)
+    );
+
+    const estado = el(
+      'span',
+      'persona-estado',
+      p.pagado ? `Pagado (${dinero(cuotaRedondeada)})` : 'Pendiente'
+    );
+
+    li.append(info, estado);
+    grid.append(li);
+  });
+
+  cuerpo.append(grid);
+  details.append(summary, barra, cuerpo);
+  cont.append(details);
+}
+
 function pintarLista() {
   const cont = $('#lista');
   cont.replaceChildren();
@@ -132,5 +194,6 @@ function pintarResumen() {
   iniciar(); cuadro();
 })();
 
+pintarCooperacion()
 pintarLista();
 pintarResumen();

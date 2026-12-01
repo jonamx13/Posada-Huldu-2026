@@ -524,3 +524,177 @@ footer {
     animation: none !important;
   }
 }
+
+/* Sección de cooperación por persona (desplegable compacto) */
+.seccion-pagos {
+  margin-bottom: 1.45rem;
+  background: linear-gradient(155deg, rgba(246, 252, 255, 0.88), rgba(235, 247, 255, 0.78));
+  border-top: 6px solid var(--pino-navidad);
+  padding-bottom: 1.05rem;
+}
+
+.pagos-acordeon {
+  width: 100%;
+}
+
+.pagos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.pagos-header::-webkit-details-marker {
+  display: none;
+}
+
+.pagos-titulo h2 {
+  margin: 0;
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 2rem;
+  color: var(--pino-navidad);
+}
+
+.pagos-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--suave);
+}
+
+.pagos-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.pagos-badge {
+  font: 800 0.95rem 'Nunito', sans-serif;
+  color: var(--pino-navidad);
+  background: rgba(27, 107, 82, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pagos-chevron {
+  width: 10px;
+  height: 10px;
+  border-right: 2.5px solid var(--pino-navidad);
+  border-bottom: 2.5px solid var(--pino-navidad);
+  transform: rotate(45deg);
+  margin-top: -3px;
+  transition: transform 0.22s ease;
+}
+
+.pagos-acordeon[open] .pagos-chevron {
+  transform: rotate(-135deg);
+  margin-top: 3px;
+}
+
+.barra-progreso {
+  height: 7px;
+  background: rgba(17, 36, 59, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 0.85rem;
+}
+
+.barra-relleno {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pino-navidad), #36a37f);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.pagos-contenido {
+  margin-top: 1rem;
+  padding-top: 0.95rem;
+  border-top: 1.5px dashed rgba(17, 36, 59, 0.14);
+}
+
+.lista-participantes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem 1rem;
+}
+
+.persona-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+}
+
+.persona-info {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.persona-indicador {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--suave);
+  flex-shrink: 0;
+}
+
+.persona-nombre {
+  font-weight: 700;
+  color: var(--tinta);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.persona-estado {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--suave);
+  background: rgba(17, 36, 59, 0.06);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Estado cuando pagado: true */
+.persona-item.pagado {
+  background: rgba(235, 251, 245, 0.82);
+  border-color: rgba(27, 107, 82, 0.3);
+}
+
+.persona-item.pagado .persona-indicador {
+  background: var(--pino-navidad);
+  border-color: var(--pino-navidad);
+  box-shadow: 0 0 0 3px rgba(27, 107, 82, 0.16);
+}
+
+.persona-item.pagado .persona-nombre {
+  text-decoration: line-through;
+  opacity: 0.68;
+}
+
+.persona-item.pagado .persona-estado {
+  color: #ffffff;
+  background: var(--pino-navidad);
+}
+
+@media (max-width: 600px) {
+  .lista-participantes {
+    grid-template-columns: 1fr;
+  }
+}
