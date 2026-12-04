@@ -13,7 +13,7 @@
    ============================================================ */
 const PARTICIPANTES = [
   { nombre: "Adam", pagado: false },
-  { nombre: "David", pagado: false },
+  { nombre: "David", pagado: true },
   { nombre: "Emmanuelle", pagado: false },
   { nombre: "Gabo", pagado: false },
   { nombre: "Kevin", pagado: false },
