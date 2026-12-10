@@ -12,12 +12,12 @@
    El total y la cooperación por persona se calculan solos.
    ============================================================ */
 const PARTICIPANTES = [
-  { nombre: "Adam", pagado: false },
+  { nombre: "Adam", pagado: true },
   { nombre: "David", pagado: true },
-  { nombre: "Emmanuelle", pagado: false },
+  { nombre: "Emmanuelle", pagado: true },
   { nombre: "Gabo", pagado: true },
   { nombre: "Kevin", pagado: false },
-  { nombre: "Lety", pagado: false },
+  { nombre: "Lety", pagado: true },
   { nombre: "LtCol. Jona", pagado: true },
   { nombre: "Mariel", pagado: true },
   { nombre: "Michelle", pagado: true },
