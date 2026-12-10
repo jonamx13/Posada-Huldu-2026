@@ -16,7 +16,7 @@ const PARTICIPANTES = [
   { nombre: "David", pagado: true },
   { nombre: "Emmanuelle", pagado: true },
   { nombre: "Gabo", pagado: true },
-  { nombre: "Kevin", pagado: false },
+  { nombre: "Kevin", pagado: true },
   { nombre: "Lety", pagado: true },
   { nombre: "LtCol. Jona", pagado: true },
   { nombre: "Mariel", pagado: true },
